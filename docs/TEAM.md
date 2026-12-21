@@ -1,0 +1,54 @@
+# Owner and employee guide
+
+## Install once per Windows x64 clone
+
+Use Git for Windows or GitHub Desktop and a signed-in Codex account. A private repository with read access for employees is recommended. From GitHub Desktop choose Clone repository. In a terminal, the equivalent is
+
+```powershell
+git clone <owner-provided-private-repo-url> InfraHub
+Set-Location InfraHub
+.\Setup.cmd
+```
+
+Use the owner-provided URL in place of the placeholder. Setup needs internet access for the first install. It uses WinGet to install missing Python 3.12 x64, Node LTS with npm, FFmpeg with FFprobe, and Chrome if no supported browser is found. It passes WinGet's package and source agreement flags. If your organisation manages installations, have IT provision the system tools in advance. Use a current Windows App Installer. If a new executable is not found, reopen the terminal and rerun Setup. For Windows PowerShell script restrictions, consult IT. Never disable machine security policy.
+
+The Python environment belongs to this clone. npm installs Playwright Core inside engine. Model weights, including multilingual faster-whisper small, recurrent video matting and YuNet, live in ignored models/. The initial model download is roughly 500 MB. Allow space for packages, media and working files. No GPU is required. The engine uses CPU inference. A dedicated Codex image generation entitlement or quota may be necessary for automatic illustrations. Setup cannot install or guarantee that service.
+
+```powershell
+# Existing standalone Python interpreter if automatic discovery fails
+.\setup.ps1 -Python 'C:\Path\To\Python312\python.exe'
+# Verify without further installation once set up
+.\setup.ps1 -Offline
+```
+
+Readiness checks pinned hashes, Python package consistency, FFmpeg filters, codecs, model inference and browser text shaping. No client media is necessary. Keep the project root where it was installed. If you move computers, clone again and create a new environment. A short path helps on Windows. A Microsoft Visual C++ runtime may be needed if native DLL loading fails. Browser override is REEL_BROWSER. A model checksum mismatch means the owner should review the upstream change. Do not disable verification.
+
+## Employee updates
+
+1. Save ongoing work. Finish or stop any rendering first. Back up the active job and its assets.
+2. Double-click **Update.cmd** in the cloned folder. It checks main and the working tree, fetches origin/main, checks that your branch can fast-forward, blocks incoming changes in private job folders, and merges without overwriting ignored files. Then it runs Setup again. Installation failure after a fast-forward leaves the new files in place. Rerun Setup after resolving the reported error.
+3. Reopen the project in Codex, read CHANGELOG.md and ask for the next edit. Existing previews stay in output. To reproduce a previous review, keep its job file, inputs and the recorded Git revision.
+4. If the update refuses to run, do not use reset, clean or force. Ask the owner to review the local changes. ZIP downloads need a fresh clone for updates.
+
+## Owner releases
+
+The initial kit is local. No remote is configured by this kit. Inspect the candidate files and clearance checklist before sharing any client media. Create an empty private remote, then link your local main branch using GitHub Desktop or your preferred Git client. Keep the previous repository as a separate backup.
+
+For each update, add only the cleared changes to SFX/, references/, docs/, engine/ or the skill. Add a note to CHANGELOG.md about when and how to use each new effect. Codex reads the notes and picks clips by purpose. Merely adding audio does not change any existing timeline. Test a short preview, check the staged files, then publish your reviewed commit to main or merge it through a reviewed pull request. Tell employees to run Update.cmd. Only the owner should publish team defaults.
+
+```powershell
+git status --short
+git add -- SFX references docs .agents/skills/infrahub-reel CHANGELOG.md
+git diff --cached --stat
+# After checking the exact staged material
+git commit -m "Update team editing references and guidance"
+git push origin main
+```
+
+Use explicit file paths for engine changes. Never force-add ignored media or share a ZIP of a working directory. Export a clean snapshot with git archive if a portable test copy is needed. The private repo should not contain employee jobs, source footage, customer logo packs, secrets or output directories.
+
+## Clearance and distribution
+
+The team library contains 18 supplied SFX and three examples. The benchmark contains identifiable people, logos and contact information. The two external references and effects were supplied for editing study. Team redistribution rights are unverified. Confirm authorisation for every shared item before publishing, even to a private repo. Remove uncleared media from the release and its shared history before publication. Never paste reference claims into a new client's script.
+
+Poppins is bundled with fonts/OFL.txt. YuNet licence is in docs/yunet-license.txt. Model files are downloaded separately. For tool and model licences consult [RVM](https://github.com/PeterL1n/RobustVideoMatting), [OpenCV Zoo](https://github.com/opencv/opencv_zoo), [Whisper small](https://huggingface.co/Systran/faster-whisper-small) and the installed packages. No client media is required by the download code.

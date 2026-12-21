@@ -1,0 +1,38 @@
+{
+  "models/small/config.json": [
+    "https://huggingface.co/Systran/faster-whisper-small/resolve/main/config.json",
+    "b55496ac7940a7ae47d2c01eab40edfd8701feec1229d9cce3b40014383fb828"
+  ],
+  "models/small/model.bin": [
+    "https://huggingface.co/Systran/faster-whisper-small/resolve/main/model.bin",
+    "3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671"
+  ],
+  "models/small/tokenizer.json": [
+    "https://huggingface.co/Systran/faster-whisper-small/resolve/main/tokenizer.json",
+    "fb7b63191e9bb045082c79fd742a3106a12c99513ab30df4a0d47fa6cb6fd0ab"
+  ],
+  "models/small/vocabulary.txt": [
+    "https://huggingface.co/Systran/faster-whisper-small/resolve/main/vocabulary.txt",
+    "34ce3fe1c5041027b3f8d42912270993f986dbc4bb34cf27f951e34a1e453913"
+  ],
+  "models/rvm.onnx": [
+    "https://github.com/PeterL1n/RobustVideoMatting/releases/download/v1.0.0/rvm_mobilenetv3_fp32.onnx",
+    "88d4531297118f595bf2fd60f6f566aec2e559393802d1f436c380f0cbbd2828"
+  ],
+  "models/yunet.onnx": [
+    "https://media.githubusercontent.com/media/opencv/opencv_zoo/main/models/face_detection_yunet/face_detection_yunet_2023mar.onnx",
+    "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4"
+  ],
+  "fonts/Poppins-Bold.ttf": [
+    null,
+    "983676516167748b74de6f4771fb384c664fd913acb8b471122ecacf5da5ea6c"
+  ],
+  "fonts/Poppins-Regular.ttf": [
+    null,
+    "7e65201e9b79159e2300267cc885e16c8dcef2424cdfa09a29bfb0980a94a7ba"
+  ],
+  "fonts/Poppins-SemiBold.ttf": [
+    null,
+    "d3bf1bdaf0550e83da9ac0b1d1d9fe6db086835a83aa28578e609a394b9a0286"
+  ]
+}
