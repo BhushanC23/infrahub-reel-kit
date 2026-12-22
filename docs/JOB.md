@@ -1,3 +1,7 @@
+# Project mode
+
+For new work, follow [Project commands](PROJECTS.md). Add the exact project ID to the JSON, store it in .internal/jobs and include --project on every command. Use that guide's path table throughout the schema below. The examples without --project are for original single-reel jobs.
+
 # Job file guide for Codex
 
 The employee supplies the spoken material and script. Codex plans the cut and writes an ignored job.json. The engine requires this plan. It does not infer a story from file names. Run from the repository root.

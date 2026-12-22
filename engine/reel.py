@@ -2,13 +2,15 @@
 import argparse, json, subprocess as sp, math, sys, re, uuid, os
 from pathlib import Path
 from datetime import datetime
+import projects
+from projects import location
 from ready import setup, sha, browser, root
 def save(path,data):
     path.write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding='utf8')
 def read(path):return json.loads(Path(path).read_text(encoding='utf-8-sig'))
 def safe(folder,name):
-    p=(Path(folder)/name).resolve()
-    if not p.is_relative_to(Path(folder).resolve()) or not p.is_file():raise ValueError('Missing or outside '+folder+': '+name)
+    p=(location(folder)/name).resolve()
+    if not p.is_relative_to(location(folder).resolve()) or not p.is_file():raise ValueError('Missing or outside '+folder+': '+name)
     return p
 def probe(p):
     j=json.loads(sp.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',p]))
@@ -16,9 +18,9 @@ def probe(p):
     return dict(duration=float(v.get('duration') or j['format']['duration']),audio=any(s['codec_type']=='audio' for s in j['streams']),transfer=v.get('color_transfer','unknown'),width=v['width'],height=v['height'])
 def scan(lang):
     from faster_whisper import WhisperModel
-    clips=sorted(p for p in Path('clips').iterdir() if p.suffix.lower() in {'.mov','.mp4','.mkv','.m4v','.webm'})
-    if not clips:raise ValueError('Add videos to clips/ first.')
-    folder=Path('.cache/speech');folder.mkdir(exist_ok=True,parents=True)
+    clips=sorted(p for p in location('clips').iterdir() if p.suffix.lower() in {'.mov','.mp4','.mkv','.m4v','.webm'})
+    if not clips:raise ValueError(f'Add videos directly to {location("clips")} first.')
+    folder=location('.cache')/'speech';folder.mkdir(exist_ok=True,parents=True)
     result=[];model=None
     for file in clips:
         p=safe('clips',file.name);h=sha(p)
@@ -35,7 +37,7 @@ def scan(lang):
             save(cache,dict(metadata=meta,sha256=h,words=words))
         result.append(dict(file=p.name,**read(cache)))
         print('Indexed',p.name,flush=True)
-    save(Path('.cache/analysis.json'),result)
+    save(location('.cache')/'analysis.json',result)
     return result
 def timecode(f):
     ms=round(f*1000/30)
@@ -73,7 +75,7 @@ def prepare(job,index):
     if actual!=' '.join(job['script'].split()):raise ValueError('Caption text differs from approved script')
     if job.get('outro'):
         file=safe('asset',job['outro']);meta=probe(file)
-        shots.append(dict(clip=file.name,frames=round(meta['duration']*30),source_start=0,dest=start,meta=meta,outro=True,sha256=sha(file)))
+        shots.append(dict(clip=job["outro"],frames=round(meta['duration']*30),source_start=0,dest=start,meta=meta,outro=True,sha256=sha(file)))
     style=job.get('style',{})
     if style.get('reveal')=='phrase':
         for item in captions:item[3]=[item[0]]*len(item[3])
@@ -142,8 +144,9 @@ def render(job,index):
                     raise ValueError('Check tip number')
     elif job.get('sounds') or job.get('palette'):
         raise ValueError('Sound palette requires presenter preset')
-    d=Path('output')/(datetime.now().strftime('%Y%m%d-%H%M%S')+'-'+uuid.uuid4().hex[:5])
-    d.mkdir(parents=True)
+    d=projects.version(location('output')) if projects.active else Path('output')/(datetime.now().strftime('%Y%m%d-%H%M%S')+'-'+uuid.uuid4().hex[:5])
+    if not projects.active:d.mkdir(parents=True)
+    if projects.active:save(d/'sources.json',projects.sources(projects.active,job))
     save(d/'job.json',job);save(d/'timeline.json',plan)
     (d/'captions.srt').write_text('\n'.join(f'{i+1}\n{timecode(a)} --> {timecode(b)}\n'+s.replace('|','\n')+'\n' for i,(a,b,s,k) in enumerate(plan['captions'])),encoding='utf8')
     sp.run(['node','engine/mr_type.cjs',browser(),d],check=True)
@@ -163,6 +166,9 @@ def render(job,index):
         ff('-i',tmp,'-vf','scale=540:960:flags=area','-c:v','libx264','-threads','3',
            '-preset','veryfast','-crf','19','-g','30','-c:a','copy','-movflags','+faststart',d/'smooth.mp4')
     tmp.replace(d/'preview.mp4')
+    if projects.active:
+        with (location('review')/'Edit-History.md').open('a',encoding='utf8') as history:
+            history.write(f"- {datetime.now():%Y-%m-%d %H:%M} {d.name} | based on {job.get('basedOn','original')} | {plan['frames']} frames | {sha(d/'preview.mp4')}\n")
     print(d/'preview.mp4')
 def reviewed_index(job):
     """Use manually checked cues when ASR is incomplete. Keep media verification."""
@@ -178,10 +184,22 @@ def reviewed_index(job):
     return result
 
 if __name__=='__main__':
-    ap=argparse.ArgumentParser();ap.add_argument('action',choices=['scan','preview']);ap.add_argument('--job',default='job.json');ap.add_argument('--lang',choices=['mr','hi','en'],default='mr')
-    args=ap.parse_args();setup()
-    job=read(args.job) if args.action=='preview' else {}
-    lang=job.get('language',args.lang)
+    ap=argparse.ArgumentParser();ap.add_argument('action',choices=['scan','preview']);ap.add_argument('--job',default='job.json');ap.add_argument('--lang',choices=['mr','hi','en'])
+    ap.add_argument('--project',help='Explicit local project ID, e.g. Demo/001-Welcome')
+    args=ap.parse_args()
+    job={}
+    if args.project is not None:
+        projects.active=projects.project(args.project)
+        os.environ['INFRAHUB_ASSETS']=str(location('asset'))
+        if args.action=='preview':
+            job=projects.job_for(projects.active,args.job)
+        else:
+            job={'language':args.lang or read(projects.active/'.internal/project.json')['language']}
+    else:
+        os.environ.pop('INFRAHUB_ASSETS',None)
+        if args.action=='preview':job=read(args.job)
+    lang=job.get('language',args.lang or 'mr')
     if lang not in ['mr','hi','en']:raise ValueError('Language')
+    setup()
     index=reviewed_index(job) if job.get('reviewedTiming') is True else scan(lang)
-    if job:render(job,index)
+    if args.action=='preview':render(job,index)

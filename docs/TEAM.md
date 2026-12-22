@@ -1,6 +1,30 @@
-# Owner and employee guide
+# Owner and installation guide
 
-Use the [employee onboarding prompt](../README.md#employee-onboarding) for a guided installation. All employee instructions and reports are in English. Keep approved video content in its original language. Once setup passes, open the clone root in Codex and use the [first editing prompt](../README.md#first-prompt).
+Editors start with the [visual guide](../README.md) or START-HERE.html. Use one installation per laptop and separate .local projects per video. The private library is laptop-local. Share only cleared client profiles through your approved private process. Git does not synchronize projects.
+
+## Pilot distribution
+
+The current ZIP is a standalone test snapshot. Choose Extract All in File Explorer. Do not run setup inside the compressed folder. Use a short, writable directory away from cloud sync. Run Setup.cmd once and open the folder containing AGENTS.md in Codex. Keep the kit folder in place after setup.
+
+Use the Git instructions below only after the owner publishes this release. The existing remote main may still be the single-reel release. Confirm New-Project.cmd exists. A local pilot branch cannot use Update.cmd until it is released on main. Never reset a pilot installation to force an update.
+
+## Acceptance on a second laptop
+
+1. Run Setup.cmd and Check-Setup.cmd. Record Windows version and the final status. Open the extracted root in a fresh Codex chat and confirm both skills are available.
+2. Create two fictional clients, use the same clip filenames and different branding. Confirm both projects start at V01 and use only their own files.
+3. Change the first client's saved logo. Create another reel and confirm the earlier branding snapshot stays intact.
+4. Close the chat. Reopen the kit and request a revision from the first reel's V01. Confirm V02 is separate and the other client's preview is unchanged.
+5. Open My-Projects.cmd and review both players, word shaping, source selection, masks and audio. No delivery export is needed.
+6. Back up the whole .local directory. Preserve older single-reel clips, asset, output, script and job files separately. Do not copy virtual environments or replace an existing project tree.
+
+## Build a clean package
+
+From a reviewed clean commit, run the following locally. Choose a fresh filename for each release. Inspect the archive contents and media permissions before sharing.
+
+```powershell
+git archive --format=zip --prefix=InfraHub-Reel-Kit/ -o ../Reel-Kit-pilot.zip HEAD
+.\.venv\Scripts\python.exe tests/check_release.py ../Reel-Kit-pilot.zip
+```
 
 ## Install once per Windows x64 clone
 

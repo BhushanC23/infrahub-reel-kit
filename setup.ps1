@@ -40,6 +40,7 @@ if(!$Offline){
  & $py engine/ready.py --browser
  if($LASTEXITCODE -ne 0){Install-InfraTool 'Google.Chrome'}
 }
+Write-Host '[2/3] Checking packages, models, captions and codecs.'
 & $py -m pip check
 Test-InfraResult 'Python dependency integrity'
 if($Offline){ & $py engine/ready.py }else{ & $py engine/ready.py --install }

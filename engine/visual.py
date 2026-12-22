@@ -2,15 +2,16 @@
 import av, cv2 as cv,numpy as np,onnxruntime as ort,math,json
 from functools import lru_cache
 from pathlib import Path
+from projects import location
 W,H=1080,1920
 cv.setNumThreads(2)
 def clip(x):return min(1,max(0,x))
 def ease(x):return .5-.5*math.cos(math.pi*clip(x))
 @lru_cache(8)
 def image(name,width=0):
-    p=(Path('asset')/name).resolve()
-    if not p.is_relative_to(Path('asset').resolve()):raise ValueError('Outside asset')
-    im=cv.imread(str(p),cv.IMREAD_UNCHANGED)
+    p=(location('asset')/name).resolve()
+    if not p.is_relative_to(location('asset').resolve()):raise ValueError('Outside asset')
+    im=cv.imdecode(np.fromfile(p,dtype=np.uint8),cv.IMREAD_UNCHANGED)
     if im is None or im.ndim!=3:raise ValueError('Use RGB or RGBA image '+name)
     if not width:return im[:,:,:3].copy()
     if im.shape[2]!=4:raise ValueError('Use transparent PNG '+name)
@@ -26,7 +27,7 @@ def over(frame,pic,x,y,mask=None,amount=1):
     roi[:]=np.clip(roi*(1-amount*img[:,:,3:4]/255)+amount*img[:,:,:3],0,255)
 @lru_cache(10)
 def ink(path):
-    im=cv.imread(str(path),-1)
+    im=cv.imdecode(np.fromfile(path,dtype=np.uint8),-1)
     if im is None:raise ValueError('Missing caption')
     x,y,w,h=cv.boundingRect((im[:,:,3]>96).astype('uint8'))
     if x<36 or x+w>1044 or y<1 or y+h>=339:raise ValueError('Caption clipped. Split the cue.')
@@ -154,4 +155,4 @@ def composite(job,plan,d,profile=None):
         for packet in stream.encode():out.mux(packet)
     if profile:(d/'camera.json').write_text(json.dumps(camera))
     (d/'eyes.json').write_text(json.dumps(checks))
-    cv.imwrite(str(d/'frames.jpg'),np.hstack(samples[:8]))
+    cv.imencode('.jpg',np.hstack(samples[:8]))[1].tofile(d/'frames.jpg')

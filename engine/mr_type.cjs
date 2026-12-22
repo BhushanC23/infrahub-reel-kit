@@ -6,7 +6,7 @@ const style=cfg.style||{};
 const data=fonts.map(k=>fs.readFileSync('fonts/'+k).toString('base64'));
 for(const k of style.extraFonts||[]){
  if(!/^[\w .-]+\.(ttf|otf)$/i.test(k))throw Error('Only font filenames in asset/');
- data.push(fs.readFileSync(path.join('asset',k)).toString('base64'));
+ data.push(fs.readFileSync(path.join(process.env.INFRAHUB_ASSETS || 'asset',k)).toString('base64'));
 }
 (async()=>{
  const browser=await chromium.launch({executablePath:exe,headless:true,args:['--disable-background-networking']});

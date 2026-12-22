@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InfraHub Reel Kit | First reel</title>
+<style>
+*{box-sizing:border-box}body{max-width:1140px;margin:0 auto;padding:3vw;background:#fbfcfd;color:#152e40;font:17px/1.55 "Segoe UI",Arial,sans-serif}img{display:block;width:100%;margin:16px 0}h1,h2{letter-spacing:-.03em;line-height:1.18;margin:1.3em 0 .5em}h1{font-size:clamp(28px,4vw,46px)}h2{font-size:25px}b{color:#105e55}code,pre{font-family:Consolas,monospace}code{background:#dff2ef;border-radius:4px;padding:1px 4px;overflow-wrap:anywhere}pre{white-space:pre-wrap;padding:22px;background:#112738;color:#effffa;border-radius:10px;font-size:16px}li{padding:6px 0}section{display:grid;gap:30px;grid-template-columns:1fr 1fr}footer{border-top:1px solid #c4d5d9;margin-top:35px;padding:20px 0}button{border:0;background:#125b53;color:white;font:inherit;padding:8px 16px;border-radius:6px;cursor:pointer}@media(max-width:720px){section{display:block}body{padding:16px}.steps{display:none}}
+</style></head><body>
+<img src="docs/reel-kit.svg" alt="InfraHub Reel Kit">
+<h1>From first setup to first preview</h1>
+<img class="steps" src="docs/workflow.svg" alt="Extract, run setup, open in Codex and start a reel.">
+<section><div><h2>01 &nbsp; Set up this laptop</h2>
+<ol><li>Use Windows x64 with internet and a signed-in Codex desktop app. In File Explorer, select <b>Extract All</b> on the team ZIP. Choose a short, writable folder such as <code>C:\InfraHub</code>. Keep existing installations separate.</li>
+<li>Open <b>InfraHub-Reel-Kit</b>. Double-click <code>Setup.cmd</code> once. Wait for <b>READY</b>. If it stops, send the last error to your kit owner. Keep Windows security enabled.</li>
+<li>In Codex, add the folder containing <code>Setup.cmd</code> as a project. Start a new chat there. Keep this folder in place.</li></ol></div>
+<div><h2>02 &nbsp; Start each reel</h2>
+<ol><li>For reusable branding, run <code>New-Client.cmd</code> once. Add the approved marks and outro. Ask Codex to map them in the client profile before starting a reel.</li>
+<li>Run <code>New-Project.cmd</code>. Enter the client, topic and language. Use <b>mr</b> for Marathi, <b>hi</b> for Hindi or <b>en</b> for English.</li>
+<li>In the folder that opens, add takes directly to <code>01-Clips</code>. Save your approved words in <code>02-Script/Approved-Script.txt</code>. Put optional project art in <code>03-Assets</code>.</li></ol></div></section>
+<h2>03 &nbsp; Copy this into the kit chat</h2>
+<p>Replace the example ID with the client and numbered folder you just created. Use one chat per reel.</p>
+<pre id="prompt">$infrahub-manager
+Resume North-Studio/001-Summer-Care. Use the approved script in 02-Script.
+Check the branding and review every take with $infrahub-reel.
+Keep the production language. Explain your choices in English.
+Prepare both previews, captions and checks. Wait for feedback.</pre>
+<button onclick="navigator.clipboard.writeText(document.getElementById('prompt').textContent).then(()=>this.textContent='Copied').catch(()=>this.textContent='Select the prompt and press Ctrl+C')">Copy prompt</button>
+<h2>04 &nbsp; Review and revise</h2>
+<p>Run <code>My-Projects.cmd</code> and search for the reel. Watch the smooth copy, then inspect Full HD, captions and audio. Ask for a timestamped change such as “Start from V01. At 00:08, soften the zoom and save a new preview.”</p>
+<p>Every review lives in <code>04-Previews</code>. Keep originals and earlier versions. The editor must approve delivery separately.</p>
+<footer><b>Keep your work safe.</b> Back up the full <code>.local</code> folder privately before changing installations. ZIP users need a new team package for updates. For a fresh chat that cannot find the skills, ask Codex to read AGENTS.md and both SKILL.md files under .agents/skills. Use Check-Setup.cmd for local diagnostics.</footer>
+</body></html>
