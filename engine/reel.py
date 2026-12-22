@@ -119,27 +119,69 @@ def render(job,index):
     from visual import composite
     from score import stats
     plan=prepare(job,index)
+    profile=None
+    if plan['style'].get('preset')=='presenter':
+        sys.path.insert(0,str(root/'.agents/skills/infrahub-reel/scripts'))
+        import presenter as profile
+        from sound import mix as mix_presenter
+        if job.get('sounds') and job.get('sfx'):
+            raise ValueError('Choose palette sounds or legacy sfx')
+        for shot in plan['shots']:
+            prior=0
+            for g in sorted(shot.get('visuals',[]),key=lambda g:g['from']):
+                if g['kind'] not in ('keyword','prop','panel') or not prior<=g['from']<g['to']<=shot['frames']/30+.001:
+                    raise ValueError('Check visual type, overlap or shot-relative timing')
+                if g['kind']=='keyword' and (not g['text'].strip() or '|' in g['text']):
+                    raise ValueError('Use a short single-line keyword')
+                if g['kind']=='prop' and not 40<=int(g.get('width',425))<=850:
+                    raise ValueError('Bad prop width')
+                prior=g['to']
+            if shot.get('step'):
+                current,total=shot['step']
+                if not 1<=current<=total<=99:
+                    raise ValueError('Check tip number')
+    elif job.get('sounds') or job.get('palette'):
+        raise ValueError('Sound palette requires presenter preset')
     d=Path('output')/(datetime.now().strftime('%Y%m%d-%H%M%S')+'-'+uuid.uuid4().hex[:5])
     d.mkdir(parents=True)
     save(d/'job.json',job);save(d/'timeline.json',plan)
     (d/'captions.srt').write_text('\n'.join(f'{i+1}\n{timecode(a)} --> {timecode(b)}\n'+s.replace('|','\n')+'\n' for i,(a,b,s,k) in enumerate(plan['captions'])),encoding='utf8')
     sp.run(['node','engine/mr_type.cjs',browser(),d],check=True)
     for i,s in enumerate(plan['shots']):normalize(s,d,i)
-    mix(job,plan,d)
-    composite(job,plan,d)
+    if profile and not job.get('sfx'):
+        mix_presenter(job,plan,d)
+    else:
+        mix(job,plan,d)
+    composite(job,plan,d,profile)
     tmp=d/'checking.mp4'
     ff('-i',d/'picture.mp4','-i',d/'mix.m4a','-map','0:v','-map','1:a','-c','copy','-movflags','+faststart',tmp)
     v,a=json.loads(sp.check_output(['ffprobe','-v','error','-show_streams','-of','json',tmp]))['streams']
     if (v['width'],v['height'],int(v['nb_frames']))!=(1080,1920,plan['frames']) or abs(float(a['duration'])-plan['frames']/30)>.04:raise ValueError('A/V length mismatch')
     ff('-xerror','-i',tmp,'-f','null','-')
     save(d/'checks.json',dict(status='review',frames=plan['frames'],lufs_peak=stats(tmp),sha256=sha(tmp)))
+    if profile:
+        ff('-i',tmp,'-vf','scale=540:960:flags=area','-c:v','libx264','-threads','3',
+           '-preset','veryfast','-crf','19','-g','30','-c:a','copy','-movflags','+faststart',d/'smooth.mp4')
     tmp.replace(d/'preview.mp4')
     print(d/'preview.mp4')
+def reviewed_index(job):
+    """Use manually checked cues when ASR is incomplete. Keep media verification."""
+    names = dict.fromkeys(s['clip'] for s in job['shots'])
+    for shot in job['shots']:
+        for cue in shot['cues']:
+            if len(cue) < 3:
+                raise ValueError('Reviewed mode requires explicit word onsets for every cue')
+    result = []
+    for name in names:
+        p = safe('clips', name)
+        result.append(dict(file=name, metadata=probe(p), sha256=sha(p), words=[]))
+    return result
+
 if __name__=='__main__':
     ap=argparse.ArgumentParser();ap.add_argument('action',choices=['scan','preview']);ap.add_argument('--job',default='job.json');ap.add_argument('--lang',choices=['mr','hi','en'],default='mr')
     args=ap.parse_args();setup()
     job=read(args.job) if args.action=='preview' else {}
     lang=job.get('language',args.lang)
     if lang not in ['mr','hi','en']:raise ValueError('Language')
-    index=scan(lang)
+    index=reviewed_index(job) if job.get('reviewedTiming') is True else scan(lang)
     if job:render(job,index)

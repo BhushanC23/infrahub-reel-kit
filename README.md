@@ -1,49 +1,105 @@
+<div align="center">
+
 # InfraHub Reel Kit
 
-**Clips + approved script → editable Full HD preview.** For the team’s Windows x64 laptops. Codex plans the edit. Local tools process footage. Each revision goes into a separate folder.
+**From camera takes to a review-ready vertical reel**
 
-[Watch the benchmark](references/benchmark.mp4) · [Editing playbook](docs/PLAYBOOK.md) · [Team updates](docs/TEAM.md) · [Job format](docs/JOB.md)
+Windows x64 &nbsp; / &nbsp; 1080 × 1920 &nbsp; / &nbsp; 30 fps &nbsp; / &nbsp; Marathi · Hindi · English
 
-## First day • पहले एक बार
+[Setup](#setup) &nbsp; · &nbsp; [First prompt](#first-prompt) &nbsp; · &nbsp; [Frame gallery](#frame-gallery) &nbsp; · &nbsp; [Review](#review) &nbsp; · &nbsp; [Team updates](#team-updates)
 
-1. Get access to the team's private repo. Install Git for Windows or GitHub Desktop. **Clone** the repo into a short writable folder, for example `C:\Reels\InfraHub`. In GitHub Desktop choose **File → Clone repository**. You need the owner’s actual repository URL. ZIP copies cannot pull updates.
-2. Open the cloned folder and run **Setup.cmd**. Leave internet connected. Setup uses Windows Package Manager for missing system tools and installs project packages and model weights. It can request Windows approval. Read the licences and accept only if authorised. See [setup details](docs/TEAM.md).
-3. Wait for **READY**. If setup fails, send Codex the last error and ask it to fix setup first. You can rerun Setup. Opening the folder alone does not install software.
-4. Open this same folder in Codex. The project skill lives in [SKILL.md](.agents/skills/infrahub-reel/SKILL.md). If the skill name does not appear, reopen the project and tell Codex to read that file directly.
+</div>
 
-## Every video • हर नया काम
+[![Four frames from the health reel showing a title behind the presenter, a crowd scene, a bottle cutout and a rest scene](docs/frames/health.jpg)](docs/frames/health.jpg)
 
-Start with only the current job's files. Keep previous jobs backed up outside the working folder. Never clear a colleague's originals. Use a separate clone for simultaneous clients.
+**01 / Health awareness** &nbsp; · &nbsp; Opening title → crowd context → object reveal → upper scene
 
-| Folder | What you do |
-|---|---|
-| **clips/** | Put the speaking videos here. MOV, MP4, M4V, MKV and WebM supported. |
-| **asset/** | Optional transparent client logos, approved photos, PNGs, fonts or an outro. Leave empty for unbranded work. |
-| **SFX/** | Team effects. Codex picks suitable sounds. |
-| **references/** | Team examples for style. Keep these out of the new client's content. |
+These frames come from the V6 review cut. Click either strip for a closer look. Use the examples to judge timing, readability and depth. Choose fresh visuals for each script.
 
-### Copy this first prompt
+## Setup
+
+**Once per laptop** · Sign in to GitHub with access to the private team repo. Install Git for Windows and open PowerShell in a short, writable path.
+
+```powershell
+git clone https://github.com/BhushanC23/infrahub-reel-kit.git
+cd infrahub-reel-kit
+.\Setup.cmd
+```
+
+Prefer GitHub Desktop? Choose **File → Clone repository**, open the cloned folder and double-click **Setup.cmd**. Keep the internet connected for the first install. The clone includes the sound library and reference videos.
+
+1. Allow time for Python, Node, FFmpeg, packages and model downloads. Review any Windows or licence prompts. See [setup details](docs/TEAM.md).
+2. Wait for **READY** before editing. If setup stops, share the last error with Codex, fix it and rerun Setup.
+3. Open the folder containing this README in Codex. If the skill is missing, reopen the folder and ask Codex to read [SKILL.md](.agents/skills/infrahub-reel/SKILL.md) directly.
+
+> **New laptop test** · Start with one short speaking clip and its approved script. Check voice sync, caption spelling, mask edges and playback on the laptop and a phone before starting a long job.
+
+## Start a reel
+
+| Folder | What goes here |
+| :--- | :--- |
+| [clips/](clips/) | **Required.** Current speaking takes in MOV, MP4, M4V, MKV or WebM. |
+| [asset/](asset/) | Optional approved logos, photos, fonts, PNGs or outro. Leave empty for unbranded work. |
+| [SFX/](SFX/) | Shared library of 483 sounds. Choose cues that support the voice and movement. |
+| [references/](references/) | Team benchmarks for quality checks. Keep their footage and branding out of new edits. |
+
+Back up previous inputs outside the working folder. Use separate clones for simultaneous clients. Keep originals, scripts, generated artwork and exports private.
+
+## First prompt
+
+Copy into Codex and replace the brackets. No job file to write by hand.
 
 ```text
 $infrahub-reel
-Project: [project or client name]
+Project: [name]
 Language: [Marathi / Hindi / English]
-Approved script: [paste script here or say "next message"]
-Optional details: [logo order, key points, target duration, exceptions]
+Approved script: [paste here or send in the next message]
+Branding: [left logo, right logo, outro or none]
+Creative notes: [target duration, audience, key moments or leave blank]
 
-Pehle setup verify karo. Script milte hi clips dekh aur sun kar best takes select karo.
-Benchmark style mein complete 9:16 Full HD review preview banao.
-Zarurat par built-in image generation se original realistic transparent PNGs aur
-scene images banao. Client footage upload mat karo. Paid API use mat karo.
-Script ka meaning preserve karo. Preview, captions aur checks ke links do.
+Setup verify karo aur approved script milne tak wait karo. Saare clips dekh aur
+sun kar best takes select karo. Missing lines flag karo. Claims invent mat karo.
+Presenter preset se complete 9:16 Full HD preview aur smooth playback copy banao.
+Puri script samajhkar har main point ke liye visual plan karo. Jahan useful ho,
+built-in image generation se realistic transparent PNGs ya scene images banao.
+Client logos aur photos supplied assets se lo. Client files upload mat karo.
+Voice clear rakho, movement ke saath SFX sync karo aur benchmark se compare karo.
+Preview, captions, checks aur review notes ke links do. Paid services use mat karo.
+Final export ke liye approval ka wait karo.
 ```
 
-The script can follow in the next message. Codex handles the timeline and commands. You do not need to write JSON. If there are several distinct logos, specify left and right. If footage is missing for a line, Codex should flag it. Image generation depends on Codex access and available quota. If unavailable, the editor can still make a review from footage, captions and supplied assets.
+Image generation depends on account access and quota. If unavailable, use approved artwork or clean presenter shots and list missing visuals for review.
 
-## Review and change anything creative
+## Frame gallery
 
-Open **output → newest successful folder → preview.mp4**. It also contains the editable job, SRT, timeline, sample frames, audio and checks. A folder without preview.mp4 may be an incomplete run.
+[![Four frames from the Godavari reel showing a layered title, a life ring, an upper warning panel and a bandage cutout](docs/frames/river.jpg)](docs/frames/river.jpg)
 
-Try “8 seconds par zoom kam karo, yellow ki jagah brand green rakho, last photo change karo aur ek naya preview do.” Ask for any project-specific change. The benchmark guides version one. Later versions can change typography, branding, timing, colour, scene choices, motion, audio or composition. The previous version and shared defaults stay intact. Publishing and delivery export are separate decisions.
+**02 / River awareness** &nbsp; · &nbsp; Layered title → safety cue → warning panel → detail shot
 
-**Owner sent an update?** Finish your current preview. Run **Update.cmd** in the clone, wait for READY, then reopen the project in Codex. Keep local projects and client material private. See [owner and employee steps](docs/TEAM.md).
+| Edit decision | What to check in motion |
+| :--- | :--- |
+| Opening | Fast, eased zoom-out. Sync Camera Charge to the move and protect the first word. |
+| Depth | Reveal relevant PNGs from behind the presenter. Check hair and hands for flutter. Let rotation settle into a small swing. |
+| Layout | Slide the presenter down for detailed upper scenes. Keep eyes and gestures clear. Use a subtle lower gradient and unboxed captions. |
+| Type and brand | Check Marathi shaping against the script. Keep corner logos small, clear of app controls and off the outro. |
+| Sound | Match cue levels across cuts. Listen for audible accents, clear dialogue and clean tails on phone speakers. |
+
+[Benchmark video](references/benchmark.mp4) · [Creative direction](.agents/skills/infrahub-reel/references/direction.md) · [Editing playbook](docs/PLAYBOOK.md)
+
+## Review
+
+Open the latest successful version under **output/**. Start with **smooth.mp4** for playback and **preview.mp4** for Full HD detail.
+
+| Files | Purpose |
+| --- | --- |
+| `captions.srt` | Check wording and timing against the approved script. |
+| `job.json` and `timeline.json` | Inspect the project settings and edit decisions. |
+| `checks.json` | Review technical results alongside a full watch-through. |
+
+Ask for changes with a timestamp. For example, **“00:08 par zoom kam karo, keyword ko brand green karo aur SFX thoda soft rakho. New version banao.”** Keep earlier versions and shared defaults intact. Final delivery needs separate approval.
+
+## Team updates
+
+After the owner announces an update, finish the current preview, run **Update.cmd** in the clone, wait for **READY** and reopen Codex. ZIP downloads cannot pull updates.
+
+[Owner and employee guide](docs/TEAM.md) · [Job format](docs/JOB.md) · [Test history](docs/TESTED.md) · [Skill changes](docs/SKILL_IMPROVEMENTS_V3.md)

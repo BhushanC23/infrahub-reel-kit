@@ -6,3 +6,6 @@
 *.MP3 binary
 *.mp3 binary
 *.ttf binary
+*.wav binary
+*.flac binary
+*.jpg binary
