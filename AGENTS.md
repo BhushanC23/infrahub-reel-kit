@@ -1,1 +1,3 @@
 For InfraHub editing tasks use .agents/skills/infrahub-reel/SKILL.md. The user can supply the approved script in chat. Codex writes the job file and runs the tools. Keep client inputs, scripts, generated art and outputs local. Preserve the original media and earlier reviews. Shared style choices are defaults. Employee revisions are per project. Keep owner publication and team updates separate from editing.
+
+Use English for employee communication, onboarding, documentation, prompts, review notes and error explanations. Keep approved scripts, spoken content, captions and on-screen copy in the requested production language. Explain technical errors in English and retain the original diagnostic text when useful.

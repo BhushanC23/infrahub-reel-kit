@@ -1,5 +1,10 @@
 # Team changelog
 
+## Employee onboarding
+
+- Added a copyable Windows setup prompt and an English editing brief to the README.
+- Standardised employee guidance and review reports in English while preserving the production language of each video.
+
 ## 0.1.0 · Local pilot
 
 - First reusable Windows x64 kit based on the approved vertical presenter benchmark.

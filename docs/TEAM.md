@@ -1,16 +1,18 @@
 # Owner and employee guide
 
+Use the [employee onboarding prompt](../README.md#employee-onboarding) for a guided installation. All employee instructions and reports are in English. Keep approved video content in its original language. Once setup passes, open the clone root in Codex and use the [first editing prompt](../README.md#first-prompt).
+
 ## Install once per Windows x64 clone
 
 Use Git for Windows or GitHub Desktop and a signed-in Codex account. A private repository with read access for employees is recommended. From GitHub Desktop choose Clone repository. In a terminal, the equivalent is
 
 ```powershell
-git clone <owner-provided-private-repo-url> InfraHub
-Set-Location InfraHub
+git clone https://github.com/BhushanC23/infrahub-reel-kit.git InfraHub-Reel-Kit
+Set-Location InfraHub-Reel-Kit
 .\Setup.cmd
 ```
 
-Use the owner-provided URL in place of the placeholder. Setup needs internet access for the first install. It uses WinGet to install missing Python 3.12 x64, Node LTS with npm, FFmpeg with FFprobe, and Chrome if no supported browser is found. It passes WinGet's package and source agreement flags. If your organisation manages installations, have IT provision the system tools in advance. Use a current Windows App Installer. If a new executable is not found, reopen the terminal and rerun Setup. For Windows PowerShell script restrictions, consult IT. Never disable machine security policy.
+Setup needs internet access for the first install. It uses WinGet to install missing Python 3.12 x64, Node LTS with npm, FFmpeg with FFprobe, and Chrome if no supported browser is found. It passes WinGet's package and source agreement flags. If your organisation manages installations, have IT provision the system tools in advance. Use a current Windows App Installer. If a new executable is not found, reopen the terminal and rerun Setup. For Windows PowerShell script restrictions, consult IT. Never disable machine security policy.
 
 The Python environment belongs to this clone. npm installs Playwright Core inside engine. Model weights, including multilingual faster-whisper small, recurrent video matting and YuNet, live in ignored models/. The initial model download is roughly 500 MB. Allow space for packages, media and working files. No GPU is required. The engine uses CPU inference. A dedicated Codex image generation entitlement or quota may be necessary for automatic illustrations. Setup cannot install or guarantee that service.
 
@@ -32,7 +34,7 @@ Readiness checks pinned hashes, Python package consistency, FFmpeg filters, code
 
 ## Owner releases
 
-The initial kit is local. No remote is configured by this kit. Inspect the candidate files and clearance checklist before sharing any client media. Create an empty private remote, then link your local main branch using GitHub Desktop or your preferred Git client. Keep the previous repository as a separate backup.
+Verify that origin points to the private team repository before publishing. Inspect the candidate files and clearance checklist before sharing any client media.
 
 For each update, add only the cleared changes to SFX/, references/, docs/, engine/ or the skill. Add a note to CHANGELOG.md about when and how to use each new effect. Codex reads the notes and picks clips by purpose. Merely adding audio does not change any existing timeline. Test a short preview, check the staged files, then publish your reviewed commit to main or merge it through a reviewed pull request. Tell employees to run Update.cmd. Only the owner should publish team defaults.
 
@@ -49,6 +51,6 @@ Use explicit file paths for engine changes. Never force-add ignored media or sha
 
 ## Clearance and distribution
 
-The team library contains 18 supplied SFX and three examples. The benchmark contains identifiable people, logos and contact information. The two external references and effects were supplied for editing study. Team redistribution rights are unverified. Confirm authorisation for every shared item before publishing, even to a private repo. Remove uncleared media from the release and its shared history before publication. Never paste reference claims into a new client's script.
+The team library contains 483 supplied SFX and three examples. The benchmark contains identifiable people, logos and contact information. The two external references and effects were supplied for editing study. Team redistribution rights are unverified. Confirm authorisation for every shared item before publishing, even to a private repo. Remove uncleared media from the release and its shared history before publication. Never paste reference claims into a new client's script.
 
 Poppins is bundled with fonts/OFL.txt. YuNet licence is in docs/yunet-license.txt. Model files are downloaded separately. For tool and model licences consult [RVM](https://github.com/PeterL1n/RobustVideoMatting), [OpenCV Zoo](https://github.com/opencv/opencv_zoo), [Whisper small](https://huggingface.co/Systran/faster-whisper-small) and the installed packages. No client media is required by the download code.

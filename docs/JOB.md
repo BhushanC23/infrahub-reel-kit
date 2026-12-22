@@ -35,7 +35,7 @@ Example fields inside one 5-second shot
   "zoom":[1.10,1.15],
   "step":[1,3],
   "visuals":[
-    {"kind":"keyword","text":"सुरक्षितता","from":0,"to":1.4,"top":260},
+    {"kind":"keyword","text":"Safety","from":0,"to":1.4,"top":260},
     {"kind":"prop","file":"generated/example/object.png","from":1.4,"to":3.1,"side":"left","width":410,"centerY":565},
     {"kind":"panel","file":"generated/example/context.png","from":3.1,"to":5}
   ]
@@ -52,24 +52,24 @@ If transcription fails, listen to each source, compare the spoken copy and provi
 
 ## Example structure
 
-These are fictional values. Replace them with real approved content, matching filenames and timings. Remove optional fields for absent assets. Only use the current job's media.
+This example uses English. For Marathi or Hindi, select `mr` or `hi` and keep the approved words in their original script. These are fictional values. Replace them with real approved content, matching filenames and timings. Remove optional fields for absent assets. Only use the current job's media.
 
 ```json
 {
-  "language": "mr",
-  "script": "आज आपण भेटूया. ही आपली शाळा.",
+  "language": "en",
+  "script": "Come visit today. This is our school.",
   "shots": [
     {
       "clip": "take one.mov",
       "range": [0.5, 3.5],
-      "cues": [[0.1, "आज आपण|भेटूया.", [0.1, 0.6, 1.2]]],
+      "cues": [[0.1, "Come visit|today.", [0.1, 0.6, 1.2]]],
       "zoom": [1.04, 1.12],
       "visuals": [{"kind":"prop","file":"generated/demo/book.png","side":"left","from":0.15,"to":2.65,"width":360}]
     },
     {
       "clip": "next.mp4",
       "range": [1, 4],
-      "cues": [[0.12, "ही आपली|शाळा."]],
+      "cues": [[0.12, "This is|our school."]],
       "visuals": [{"kind":"panel","file":"campus.jpg","from":0,"to":2.7}]
     }
   ],
